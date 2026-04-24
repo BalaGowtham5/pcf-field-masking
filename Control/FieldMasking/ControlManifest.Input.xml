@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="ccwis" constructor="FieldMasking" version="1.0.0"
+    display-name-key="FieldMasking_Display_Name"
+    description-key="FieldMasking_Description"
+    control-type="standard">
+
+    <external-service-usage enabled="false">
+    </external-service-usage>
+
+    <!-- Bound field – accepts text OR whole-number columns -->
+    <type-group name="textOrNumber">
+      <type>SingleLine.Text</type>
+      <type>SingleLine.Phone</type>
+      <type>SingleLine.Email</type>
+      <type>Whole.None</type>
+    </type-group>
+
+    <property name="fieldValue"
+      display-name-key="FieldValue_Display_Name"
+      description-key="FieldValue_Description"
+      of-type-group="textOrNumber"
+      usage="bound"
+      required="true" />
+
+    <!-- Mask type: SSN | PHONE | CUSTOM -->
+    <property name="maskType"
+      display-name-key="MaskType_Display_Name"
+      description-key="MaskType_Description"
+      of-type="SingleLine.Text"
+      usage="input"
+      required="false" />
+
+    <!-- Character used for masking (default *) -->
+    <property name="maskChar"
+      display-name-key="MaskChar_Display_Name"
+      description-key="MaskChar_Description"
+      of-type="SingleLine.Text"
+      usage="input"
+      required="false" />
+
+    <!-- Number of trailing characters to reveal (0 = fully masked) -->
+    <property name="revealLast"
+      display-name-key="RevealLast_Display_Name"
+      description-key="RevealLast_Description"
+      of-type="Whole.None"
+      usage="input"
+      required="false" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <css path="css/FieldMasking.css" order="1" />
+    </resources>
+
+  </control>
+</manifest>

@@ -1,0 +1,160 @@
+/* ============================================================
+   FieldMasking PCF Control – ccwis namespace
+   ============================================================ */
+
+/* ── CSS custom properties (light defaults) ── */
+.fm-wrapper {
+  --fm-bg:           #ffffff;
+  --fm-border:       #d1d5db;
+  --fm-border-focus: #1b74e4;
+  --fm-text:         #111827;
+  --fm-text-masked:  #6b7280;
+  --fm-btn-bg:       transparent;
+  --fm-btn-hover:    #f3f4f6;
+  --fm-btn-active:   #e5e7eb;
+  --fm-btn-color:    #374151;
+  --fm-success:      #059669;
+  --fm-radius:       6px;
+  --fm-font-mono:    "Consolas", "SFMono-Regular", "Menlo", "Courier New", monospace;
+  --fm-font-ui:      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fm-shadow:       0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+  --fm-transition:   0.15s ease;
+}
+
+/* ── Dark-mode overrides ── */
+@media (prefers-color-scheme: dark) {
+  .fm-wrapper {
+    --fm-bg:           #1f2937;
+    --fm-border:       #374151;
+    --fm-border-focus: #60a5fa;
+    --fm-text:         #f9fafb;
+    --fm-text-masked:  #9ca3af;
+    --fm-btn-bg:       transparent;
+    --fm-btn-hover:    #374151;
+    --fm-btn-active:   #4b5563;
+    --fm-btn-color:    #d1d5db;
+  }
+}
+
+/* ── Wrapper ── */
+.fm-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 6px 0 8px;
+  background: var(--fm-bg);
+  border: 1px solid var(--fm-border);
+  border-radius: var(--fm-radius);
+  box-shadow: var(--fm-shadow);
+  box-sizing: border-box;
+  font-family: var(--fm-font-ui);
+  transition: border-color var(--fm-transition), box-shadow var(--fm-transition);
+}
+
+.fm-wrapper:focus-within {
+  border-color: var(--fm-border-focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--fm-border-focus) 25%, transparent);
+  outline: none;
+}
+
+/* ── Display span (masked / revealed text) ── */
+.fm-display {
+  flex: 1 1 0%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--fm-font-mono);
+  font-size: 14px;
+  color: var(--fm-text);
+  letter-spacing: 0.04em;
+  user-select: none;
+  line-height: 32px;
+  min-width: 0;
+}
+
+.fm-display--masked {
+  color: var(--fm-text-masked);
+  letter-spacing: 0.12em;
+}
+
+/* ── Edit input ── */
+.fm-input {
+  flex: 1 1 0%;
+  display: none;          /* toggled via JS */
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--fm-text);
+  font-family: var(--fm-font-mono);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  line-height: 32px;
+  min-width: 0;
+  caret-color: var(--fm-border-focus);
+}
+
+/* ── Button bar ── */
+.fm-btn-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Individual button ── */
+.fm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: var(--fm-btn-bg);
+  border: none;
+  border-radius: 4px;
+  color: var(--fm-btn-color);
+  cursor: pointer;
+  transition:
+    background var(--fm-transition),
+    color var(--fm-transition),
+    transform var(--fm-transition);
+  flex-shrink: 0;
+}
+
+.fm-btn:hover {
+  background: var(--fm-btn-hover);
+  color: var(--fm-text);
+}
+
+.fm-btn:active {
+  background: var(--fm-btn-active);
+  transform: scale(0.92);
+}
+
+.fm-btn:focus-visible {
+  outline: 2px solid var(--fm-border-focus);
+  outline-offset: 1px;
+}
+
+.fm-btn svg {
+  display: block;
+  pointer-events: none;
+}
+
+/* ── Success state (copy flash) ── */
+.fm-btn--success {
+  color: var(--fm-success) !important;
+}
+
+/* ── Separator between display and buttons ── */
+.fm-btn-bar::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 18px;
+  background: var(--fm-border);
+  margin-right: 2px;
+  border-radius: 1px;
+}

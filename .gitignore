@@ -1,0 +1,31 @@
+# ── pac CLI stray path ─────────────────────────────
+Control/~/
+
+# ── macOS ──────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ── Node / PCF Control ─────────────────────────────
+Control/node_modules/
+Control/out/
+Control/.pcftools/
+Control/FieldMasking/generated/
+Control/nbproject/
+
+# ── dotnet / Solution build artifacts ─────────────
+FieldMaskingSolution/bin/
+FieldMaskingSolution/obj/
+
+# ── IDE ────────────────────────────────────────────
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+
+# ── Misc ───────────────────────────────────────────
+*.log
+*.tmp
+Thumbs.db
